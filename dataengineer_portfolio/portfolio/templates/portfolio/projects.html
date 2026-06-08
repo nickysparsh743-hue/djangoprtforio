@@ -1,0 +1,50 @@
+{% extends 'portfolio/base.html' %}
+{% block content %}
+<section class="max-w-7xl mx-auto px-4 py-16">
+    <h2 class="text-3xl font-bold mb-4">Real‑world <span class="text-blue-600">Data Engineering</span> projects</h2>
+    <p class="text-gray-600 mb-12 max-w-2xl">End‑to‑end pipelines that deliver measurable business impact.</p>
+
+    <div class="space-y-20">
+        {% for project in projects %}
+        <div class="bg-white rounded-2xl shadow-md overflow-hidden border border-gray-100 hover-lift">
+            <div class="p-6 md:p-8">
+                <div class="flex flex-wrap justify-between items-start gap-4 mb-4">
+                    <h3 class="text-2xl font-bold text-gray-800">{{ project.title }}</h3>
+                    <div class="flex gap-2 text-blue-600">
+                        {% for icon in project.diagram_icons %}
+                        <i class="{{ icon }} text-xl"></i>
+                        {% endfor %}
+                    </div>
+                </div>
+                <div class="grid md:grid-cols-2 gap-8">
+                    <div class="space-y-4">
+                        <div><span class="font-bold text-gray-700">📌 Problem:</span> {{ project.problem }}</div>
+                        <div><span class="font-bold text-gray-700">🛠️ Tools:</span> {{ project.tools }}</div>
+                        <div><span class="font-bold text-gray-700">🏗️ Architecture:</span> {{ project.architecture }}
+                        </div>
+                        <div><span class="font-bold text-gray-700">📈 Impact:</span> <span
+                                class="text-green-700 font-medium">{{ project.impact }}</span></div>
+                    </div>
+                    <div class="bg-gray-50 p-4 rounded-xl border border-gray-200">
+                        <div class="text-sm font-mono text-gray-500 mb-2">Pipeline flow</div>
+                        <div class="flex flex-wrap items-center justify-center gap-2 text-xs font-semibold">
+                            <span class="bg-blue-100 px-3 py-1 rounded-full">Source →</span>
+                            <i class="fas fa-arrow-right text-gray-400"></i>
+                            <span class="bg-blue-100 px-3 py-1 rounded-full">Ingest</span>
+                            <i class="fas fa-arrow-right text-gray-400"></i>
+                            <span class="bg-blue-100 px-3 py-1 rounded-full">Process</span>
+                            <i class="fas fa-arrow-right text-gray-400"></i>
+                            <span class="bg-blue-100 px-3 py-1 rounded-full">Warehouse</span>
+                            <i class="fas fa-arrow-right text-gray-400"></i>
+                            <span class="bg-green-100 px-3 py-1 rounded-full">Dashboard</span>
+                        </div>
+                        <div class="mt-4 text-center text-xs text-gray-400">high‑throughput | fault‑tolerant |
+                            idempotent</div>
+                    </div>
+                </div>
+            </div>
+        </div>
+        {% endfor %}
+    </div>
+</section>
+{% endblock %}

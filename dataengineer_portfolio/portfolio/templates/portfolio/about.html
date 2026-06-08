@@ -1,0 +1,27 @@
+{% extends 'portfolio/base.html' %}
+{% block content %}
+<section class="max-w-5xl mx-auto px-4 py-16">
+    <h2 class="text-3xl md:text-4xl font-bold mb-6">Data <span class="text-blue-600">Engineering</span> that delivers
+    </h2>
+    <div class="grid md:grid-cols-2 gap-12">
+        <div class="space-y-4 text-gray-700 text-lg leading-relaxed">
+            <p>I’m Emad – a Data Engineer obsessed with turning messy, siloed data into reliable, real‑time insights.
+                Over 7 years I’ve architected data platforms for fintech, retail, and logistics.</p>
+            <p>My philosophy: <strong class="text-blue-600">trust through transparency</strong>. Every pipeline is
+                documented, monitored, and built for scale. I combine software engineering best practices with modern
+                data stack (Spark, Airflow, dbt, Kafka).</p>
+            <p>I’ve led migrations from legacy ETL to cloud‑native warehouses, reducing costs by 40% and enabling
+                self‑serve analytics.</p>
+        </div>
+        <div class="bg-white p-6 rounded-2xl shadow-sm border border-gray-100">
+            <h3 class="font-bold text-xl mb-4">Core principles</h3>
+            <ul class="space-y-3">
+                <li><i class="fas fa-check-circle text-green-500 w-6"></i> Data reliability & testing first</li>
+                <li><i class="fas fa-check-circle text-green-500 w-6"></i> Cost‑optimized cloud infrastructure</li>
+                <li><i class="fas fa-check-circle text-green-500 w-6"></i> Low‑latency streaming where it matters</li>
+                <li><i class="fas fa-check-circle text-green-500 w-6"></i> Collaboration with analysts & ML teams</li>
+            </ul>
+        </div>
+    </div>
+</section>
+{% endblock %}
